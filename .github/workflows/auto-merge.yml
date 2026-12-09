@@ -114,4 +114,32 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge "$PR_URL" --auto --merge
+        run: |
+          # Even with the check-required dependency above, `gh pr merge --auto`
+          # can still fail with "Pull request is in unstable status" when a
+          # batch of Dependabot PRs merges at once: GitHub recomputes
+          # mergeability asynchronously, so the base branch moves under us
+          # between check-required reporting success and this step running.
+          # Retry with backoff, and treat an already merged PR or an already
+          # enabled auto-merge as success so overlapping events stay
+          # idempotent instead of turning the run red.
+          for attempt in 1 2 3 4 5; do
+            if out=$(gh pr merge "$PR_URL" --auto --merge 2>&1); then
+              echo "auto-merge enabled (attempt $attempt)"
+              exit 0
+            fi
+
+            echo "::warning::attempt $attempt failed: $out"
+
+            case "$out" in
+              *"already merged"*|*"Pull request is merged"*|*"already enabled"*)
+                echo "nothing to do, exiting cleanly"
+                exit 0
+                ;;
+            esac
+
+            sleep $((attempt * 15))
+          done
+
+          echo "::error::could not enable auto-merge after 5 attempts"
+          exit 1

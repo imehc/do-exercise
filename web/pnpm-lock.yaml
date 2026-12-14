@@ -165,8 +165,8 @@ importers:
         specifier: ^3.0.2
         version: 3.0.2(react@19.3.1)
       react-virtualized-auto-sizer:
-        specifier: ^2.0.3
-        version: 2.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^2.0.4
+        version: 2.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -4396,8 +4396,8 @@ packages:
     peerDependencies:
       react: ^16 || ^17 || ^18 || ^19
 
-  react-virtualized-auto-sizer@2.0.3:
-    resolution: {integrity: sha512-nonmCSUIh5HtbzazGcQ1NhnMFps/ZBu/UKJyhCt0Fhi7ondLAUZNETtRCWM8RWYZDzVlMYOQGgBmIxUutIhqgw==}
+  react-virtualized-auto-sizer@2.0.4:
+    resolution: {integrity: sha512-OgkJ2qCvm7ahHpkiHwHyRz9n1nSLr+U1Tz1xewtXF++KKwLt5X7tcuQA8dmsL2RPpEhB3Uz8jtSNSZ86Mx/lEQ==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -8739,7 +8739,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  react-virtualized-auto-sizer@2.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-virtualized-auto-sizer@2.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
